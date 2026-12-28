@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang= "en">
+    <head>
+        
+        <title> MindSpace | Your Emotion our duty</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+        <header class="site-header">
+        <h2 class="logo">MindSpace</h2>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+        </nav>
+        </header>
+
+        <main id="home">
+            <section class="one"> 
+                <p class="tagline">YOUR MIND DESERVES SPACE</p>
+                <h1>
+                    Understand Your Thoughts
+                    <span> Find your balance</span>
+                </h1>
+                
+                <p class="description">
+                    A Personal Space to express your thoughts,
+                        track your moods and discover patterns in 
+                         the way you think....
+                </p>
+
+                <button id="startbtn"> Start your journey -></button>
+
+                <p class="privacy">
+                    Your Thoughts Matters. Your Privacy Matters too..
+                </p>
+            </section>
+
+            
+        <section id="journalPage" class="journal-page" hidden>
+
+            <div class="workspace-nav">
+                <button class="tab-btn active" id="journalTabBtn">Journal</button>
+                <button class="tab-btn" id="entriesTabBtn">My Entries</button>
+                <button class="tab-btn" id="insightsTabBtn">Insights</button>
+            </div>
+
+            <!-- JOURNAL PAGE -->
+            <section id="journalTab">
+
+                <div class="journal-header">
+                    <p class="tagline">YOUR PERSONAL SPACE</p>
+                    <h1>A moment for yourself.</h1>
+                    <p>Take a breath. Let your thoughts find their space.</p>
+                </div>
+
+                <div class="progress-area">
+                    <div class="progress-info">
+                        <span id="stepLabel">STEP 1 OF 3</span>
+                        <span id="stepName">Mood Check-in</span>
+                    </div>
+                    <div class="progress-track">
+                        <div id="stepProgress" class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="journal-card">
+
+                    <!-- STEP 1 -->
+                    <div id="stepOne">
+                        <span class="step-number">01</span>
+                        <h2>How are you feeling today?</h2>
+                        <p class="step-description">
+                            Choose the mood that best describes how you feel.
+                        </p>
+
+                        <label for="mood">Today's mood</label>
+                        <select id="mood">
+                            <option value="">Select your mood</option>
+                            <option value="Happy">😊 Happy</option>
+                            <option value="Calm">😌 Calm</option>
+                            <option value="Sad">😔 Sad</option>
+                            <option value="Anxious">😟 Anxious</option>
+                            <option value="Angry">😠 Angry</option>
+                            <option value="Confused">😕 Confused</option>
+                        </select>
+
+                        <button id="moodNextBtn" class="full-btn">
+                            Continue →
+                        </button>
+                    </div>
+
+                    <!-- STEP 2 -->
+                    <div id="stepTwo" hidden>
+                        <span class="step-number">02</span>
+                        <h2>What's on your mind?</h2>
+                        <p class="step-description">
+                            There is no right or wrong way to express yourself.
+                        </p>
+
+                        <textarea
+                            id="journalText"
+                            placeholder="Start writing your thoughts here..."
+                            rows="8"
+                            maxlength="1000"></textarea>
+
+                        <div class="char-counter">
+                            <span id="charCount">0</span> / 1000 characters
+                        </div>
+
+                        <div class="form-actions">
+                            <button id="backToMoodBtn" class="secondary-btn">
+                                ← Back
+                            </button>
+                            <button id="saveBtn">
+                                Analyze My Thoughts →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3 -->
+                    <div id="stepThree" hidden>
+                        <div id="analysisResult" hidden>
+                            <span class="step-number">03</span>
+                            <h2>Your Thought Analysis</h2>
+                            <p class="step-description">
+                                Take a moment to reflect on the patterns identified.
+                            </p>
+
+                            <div class="score-box">
+                                <p>Pattern Match Score</p>
+                                <h3 id="analysisScore">0%</h3>
+                                <p id="scoreExplanation"></p>
+
+                                <div class="score-track">
+                                    <div id="scoreFill" class="score-fill"></div>
+                                </div>
+                            </div>
+
+                            <div id="patternResults"></div>
+
+                            <button id="newEntryBtn" class="full-btn">
+                                Start a New Entry →
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- MY ENTRIES PAGE -->
+            <section id="entriesTab" hidden>
+                <div class="journal-header">
+                    <p class="tagline">YOUR JOURNEY</p>
+                    <h1>My Previous Entries</h1>
+                    <p>Your thoughts, collected in one personal space.</p>
+                </div>
+
+                <div class="history-section">
+                    <div id="journalHistory"></div>
+                    <button id="clearHistoryBtn" class="clear-btn">
+                        Clear All Entries
+                    </button>
+                </div>
+            </section>
+
+            <!-- INSIGHTS PAGE -->
+            <section id="insightsTab" hidden>
+                <div class="journal-header">
+                    <p class="tagline">A LITTLE SELF-AWARENESS</p>
+                    <h1>Your Insights</h1>
+                    <p>Notice patterns across your journal entries.</p>
+                </div>
+
+                <div class="history-section">
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <h3 id="totalEntries">0</h3>
+                            <p>Total Journal Entries</p>
+                        </div>
+
+                        <div class="stat-card">
+                            <h3 id="commonPattern">-</h3>
+                            <p>Most Common Thought Pattern</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </section>
+
+
+        </main>
+        <script src="app.js"></script>
+        <footer class="footer" id="about">
+            <h3>MindSpace</h3>
+            <p>Your thoughts deserve to be heard.</p>
+            <small>Made with care for a healthier reflection habit.</small>
+        </footer>
+    </body>
+</html>
